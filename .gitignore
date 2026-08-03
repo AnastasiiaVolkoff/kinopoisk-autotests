@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+*.env
+.env
+*.log
+
+# Pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Allure
+allure-results/
+allure-report/
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Selenium
+chromedriver.exe
+geckodriver.exe
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+*.pem
