@@ -2,13 +2,11 @@ import pytest
 import allure
 import requests
 from api.kinopoisk_api import KinopoiskAPI
-from config import Config
 
 
 @allure.feature("API тесты")
 class TestAPI:
 
-    # ---------- Позитивные тесты ----------
     @allure.story("Поиск")
     @allure.title("Поиск фильма по ключевому слову (позитивный)")
     @pytest.mark.api
@@ -17,7 +15,9 @@ class TestAPI:
         with allure.step("Отправить запрос поиска 'Аватар'"):
             response = KinopoiskAPI.search_movies("Аватар")
         with allure.step("Проверить статус 200"):
-            assert response.status_code == 200, f"Ожидался 200, получен {response.status_code}"
+            assert response.status_code == 200, (
+                f"Ожидался 200, получен {response.status_code}"
+            )
         with allure.step("Проверить, что есть поле docs и это массив"):
             data = response.json()
             assert "docs" in data, "Поле docs отсутствует"
@@ -49,7 +49,6 @@ class TestAPI:
             data = response.json()
             assert "docs" in data, "Поле docs отсутствует"
 
-    # ---------- Негативные тесты ----------
     @allure.story("Негативные сценарии")
     @allure.title("Запрос с неверным токеном (ожидается 401)")
     @pytest.mark.api
@@ -60,7 +59,9 @@ class TestAPI:
             response = KinopoiskAPI.search_movies("Аватар")
             KinopoiskAPI.HEADERS["X-API-KEY"] = original_token
         with allure.step("Проверить статус 401"):
-            assert response.status_code == 401, f"Ожидался 401, получен {response.status_code}"
+            assert response.status_code == 401, (
+                f"Ожидался 401, получен {response.status_code}"
+            )
 
     @allure.story("Негативные сценарии")
     @allure.title("Поиск без параметра query (известный баг)")
@@ -71,7 +72,9 @@ class TestAPI:
             url = f"{KinopoiskAPI.BASE_URL}/v1.4/movie/search"
             response = requests.get(url, headers=KinopoiskAPI.HEADERS)
         with allure.step("Проверить статус 400 (ожидаем)"):
-            assert response.status_code == 400, f"Ожидался 400, получен {response.status_code}"
+            assert response.status_code == 400, (
+                f"Ожидался 400, получен {response.status_code}"
+            )
 
     @allure.story("Негативные сценарии")
     @allure.title("Некорректный формат ID (abc)")
@@ -80,7 +83,9 @@ class TestAPI:
         with allure.step("Отправить запрос с ID=abc"):
             response = KinopoiskAPI.get_movie_by_id("abc")
         with allure.step("Проверить статус 400"):
-            assert response.status_code == 400, f"Ожидался 400, получен {response.status_code}"
+            assert response.status_code == 400, (
+                f"Ожидался 400, получен {response.status_code}"
+            )
         with allure.step("Проверить наличие сообщения об ошибке"):
             data = response.json()
             assert "message" in data, "Нет поля message"
@@ -92,7 +97,9 @@ class TestAPI:
         with allure.step("Отправить запрос с ID=0"):
             response = KinopoiskAPI.get_movie_by_id(0)
         with allure.step("Проверить статус 400"):
-            assert response.status_code == 400, f"Ожидался 400, получен {response.status_code}"
+            assert response.status_code == 400, (
+                f"Ожидался 400, получен {response.status_code}"
+            )
         with allure.step("Проверить сообщение об ошибке"):
             data = response.json()
             assert "message" in data
@@ -104,7 +111,9 @@ class TestAPI:
         with allure.step("Отправить запрос с ID=-5"):
             response = KinopoiskAPI.get_movie_by_id(-5)
         with allure.step("Проверить статус 400"):
-            assert response.status_code == 400, f"Ожидался 400, получен {response.status_code}"
+            assert response.status_code == 400, (
+                f"Ожидался 400, получен {response.status_code}"
+            )
         with allure.step("Проверить сообщение об ошибке"):
             data = response.json()
             assert "message" in data
@@ -116,9 +125,13 @@ class TestAPI:
         with allure.step("Отправить запрос с limit=0"):
             url = f"{KinopoiskAPI.BASE_URL}/v1.4/movie/search"
             params = {"query": "Аватар", "limit": 0}
-            response = requests.get(url, headers=KinopoiskAPI.HEADERS, params=params)
+            response = requests.get(
+                url, headers=KinopoiskAPI.HEADERS, params=params
+            )
         with allure.step("Проверить статус 400"):
-            assert response.status_code == 400, f"Ожидался 400, получен {response.status_code}"
+            assert response.status_code == 400, (
+                f"Ожидался 400, получен {response.status_code}"
+            )
         with allure.step("Проверить сообщение об ошибке"):
             data = response.json()
             assert "message" in data

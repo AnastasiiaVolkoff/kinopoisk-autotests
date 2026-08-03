@@ -9,6 +9,5 @@ class Config:
     API_BASE_URL = os.getenv("API_BASE_URL", "https://api.kinopoisk.dev")
     API_TOKEN = os.getenv("API_TOKEN")
 
-    # Для UI тестов — браузер по умолчанию
     BROWSER = os.getenv("BROWSER", "chrome")
     HEADLESS = os.getenv("HEADLESS", "false").lower() == "true"

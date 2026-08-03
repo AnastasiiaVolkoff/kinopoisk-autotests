@@ -4,8 +4,8 @@ from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.ui import WebDriverWait
 from webdriver_manager.chrome import ChromeDriverManager
 from config import Config
 
@@ -30,15 +30,16 @@ def driver():
     )
     time.sleep(2)
 
-    # Закрываем баннер
     try:
         close_btn = WebDriverWait(driver, 5).until(
-            EC.element_to_be_clickable((By.CSS_SELECTOR, "[data-tid='CloseButton']"))
+            EC.element_to_be_clickable(
+                (By.CSS_SELECTOR, "[data-tid='CloseButton']")
+            )
         )
         close_btn.click()
         time.sleep(0.5)
-        print("Баннер закрыт через кнопку CloseButton")
-    except Exception as e:
+        print("Баннер закрыт")
+    except Exception:
         print("Баннер не найден или уже закрыт")
 
     yield driver

@@ -7,21 +7,18 @@ class KinopoiskAPI:
     HEADERS = {"X-API-KEY": Config.API_TOKEN}
 
     @classmethod
-    def search_movies(cls, query: str, page: int = 1, limit: int = 10) -> dict:
+    def search_movies(cls, query: str, page: int = 1, limit: int = 10):
         url = f"{cls.BASE_URL}/v1.4/movie/search"
         params = {"query": query, "page": page, "limit": limit}
-        response = requests.get(url, headers=cls.HEADERS, params=params)
-        return response
+        return requests.get(url, headers=cls.HEADERS, params=params)
 
     @classmethod
-    def get_movie_by_id(cls, movie_id: int) -> dict:
+    def get_movie_by_id(cls, movie_id):
         url = f"{cls.BASE_URL}/v1.4/movie/{movie_id}"
-        response = requests.get(url, headers=cls.HEADERS)
-        return response
+        return requests.get(url, headers=cls.HEADERS)
 
     @classmethod
-    def get_seasons(cls, movie_id: int) -> dict:
+    def get_seasons(cls, movie_id: int):
         url = f"{cls.BASE_URL}/v1.4/season"
         params = {"movieId": movie_id}
-        response = requests.get(url, headers=cls.HEADERS, params=params)
-        return response
+        return requests.get(url, headers=cls.HEADERS, params=params)

@@ -33,13 +33,15 @@ class TestUI:
     @pytest.mark.ui
     def test_search_by_nonexistent_name(self, driver):
         with allure.step("Выполнить поиск по 'какиетононесуществующиесимволы'"):
-            search_page = MainPage(driver).search("какиетононесуществующиесимволы")
-        with allure.step("Проверить, что сообщение 'Ничего не найдено' отображается"):
-            # Проверяем, что результаты отсутствуют
+            search_page = MainPage(driver).search(
+                "какиетононесуществующиесимволы"
+            )
+        with allure.step("Проверить, что сообщение 'Ничего не найдено'"):
             has_results = search_page.has_results()
             no_results_msg = search_page.is_no_results_message_displayed()
-            # Должно быть ИЛИ нет результатов, ИЛИ есть сообщение об отсутствии
-            assert not has_results or no_results_msg, "Ожидалось отсутствие результатов или сообщение об отсутствии"
+            assert not has_results or no_results_msg, (
+                "Ожидалось отсутствие результатов или сообщение об отсутствии"
+            )
 
     @allure.story("Страница фильма")
     @allure.title("Открытие страницы фильма и проверка данных")
@@ -50,12 +52,15 @@ class TestUI:
         with allure.step("Открыть страницу первого фильма"):
             film_page = search_page.open_first_film()
         with allure.step("Проверить, что название содержит 'Аватар'"):
-            assert "Аватар" in film_page.get_title(), "Название фильма не соответствует"
+            assert "Аватар" in film_page.get_title(), (
+                "Название фильма не соответствует"
+            )
         with allure.step("Проверить, что год отображается"):
             year = film_page.get_year()
             assert year != "", "Год не отображается"
-            # Дополнительно проверяем, что год — это 4 цифры
-            assert year.isdigit() and len(year) == 4, f"Год должен быть числом из 4 цифр, получено: {year}"
+            assert year.isdigit() and len(year) == 4, (
+                f"Год должен быть числом из 4 цифр, получено: {year}"
+            )
 
     @allure.story("Плеер")
     @allure.title("Запуск трейлера")
