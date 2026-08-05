@@ -32,15 +32,15 @@ class TestUI:
     @allure.title("Поиск по несуществующему названию")
     @pytest.mark.ui
     def test_search_by_nonexistent_name(self, driver):
-        with allure.step("Выполнить поиск по 'какиетононесуществующиесимволы'"):
+        with allure.step("Выполнить поиск по случайным символам"):
             search_page = MainPage(driver).search(
                 "какиетононесуществующиесимволы"
             )
-        with allure.step("Проверить, что сообщение 'Ничего не найдено'"):
+        with allure.step("Проверить отсутствие результатов или сообщение"):
             has_results = search_page.has_results()
             no_results_msg = search_page.is_no_results_message_displayed()
             assert not has_results or no_results_msg, (
-                "Ожидалось отсутствие результатов или сообщение об отсутствии"
+                "Ожидалось отсутствие результатов или сообщение"
             )
 
     @allure.story("Страница фильма")
@@ -52,8 +52,9 @@ class TestUI:
         with allure.step("Открыть страницу первого фильма"):
             film_page = search_page.open_first_film()
         with allure.step("Проверить, что название содержит 'Аватар'"):
-            assert "Аватар" in film_page.get_title(), (
-                "Название фильма не соответствует"
+            title = film_page.get_title()
+            assert "Аватар" in title, (
+                f"Название не содержит 'Аватар', получено: {title}"
             )
         with allure.step("Проверить, что год отображается"):
             year = film_page.get_year()

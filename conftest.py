@@ -1,4 +1,3 @@
-import time
 import pytest
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
@@ -25,22 +24,26 @@ def driver():
     driver.get(Config.BASE_URL)
     driver.maximize_window()
 
-    WebDriverWait(driver, 15).until(
+    WebDriverWait(driver, 10).until(
         EC.presence_of_element_located((By.TAG_NAME, "body"))
     )
-    time.sleep(2)
 
     try:
-        close_btn = WebDriverWait(driver, 5).until(
+        close_btn = WebDriverWait(driver, 2).until(
             EC.element_to_be_clickable(
                 (By.CSS_SELECTOR, "[data-tid='CloseButton']")
             )
         )
         close_btn.click()
-        time.sleep(0.5)
+        WebDriverWait(driver, 1).until(
+            EC.invisibility_of_element_located(
+                (By.CSS_SELECTOR, "[data-tid='CloseButton']")
+            )
+        )
         print("Баннер закрыт")
     except Exception:
         print("Баннер не найден или уже закрыт")
 
     yield driver
     driver.quit()
+    

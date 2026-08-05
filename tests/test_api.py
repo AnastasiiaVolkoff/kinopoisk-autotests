@@ -18,11 +18,11 @@ class TestAPI:
             assert response.status_code == 200, (
                 f"Ожидался 200, получен {response.status_code}"
             )
-        with allure.step("Проверить, что есть поле docs и это массив"):
+        with allure.step("Проверить, что есть поле docs"):
             data = response.json()
             assert "docs" in data, "Поле docs отсутствует"
             assert isinstance(data["docs"], list), "docs не массив"
-            assert len(data["docs"]) > 0, "Нет фильмов в выдаче"
+            assert len(data["docs"]) > 0, "Нет фильмов"
 
     @allure.story("Фильм по ID")
     @allure.title("Получение фильма по ID 251733")
@@ -50,7 +50,7 @@ class TestAPI:
             assert "docs" in data, "Поле docs отсутствует"
 
     @allure.story("Негативные сценарии")
-    @allure.title("Запрос с неверным токеном (ожидается 401)")
+    @allure.title("Запрос с неверным токеном")
     @pytest.mark.api
     def test_invalid_token(self):
         with allure.step("Отправить запрос с неверным токеном"):

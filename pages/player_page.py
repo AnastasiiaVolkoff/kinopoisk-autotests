@@ -1,10 +1,11 @@
-import time
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from pages.base_page import BasePage
 
 
 class PlayerPage(BasePage):
+    """Страница плеера."""
+
     VIDEO_ELEMENT = (
         By.CSS_SELECTOR,
         "video, .player-container, [data-tid='Player']"
@@ -15,11 +16,12 @@ class PlayerPage(BasePage):
     )
 
     def is_player_loaded(self) -> bool:
+        """Проверяет, загрузился ли плеер (видео или iframe)."""
         try:
             self.wait.until(
                 EC.presence_of_element_located(self.VIDEO_ELEMENT)
             )
-            time.sleep(2)
+            self.wait.until(EC.element_to_be_clickable(self.PLAY_BUTTON))
             return True
         except Exception:
             try:
